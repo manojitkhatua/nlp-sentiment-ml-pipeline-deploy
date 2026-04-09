@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Twitter Sentiment Predictor</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #1DA1F2, #0d8ae8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 420px;
+  text-align: center;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: #1DA1F2;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#result {
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Twitter Sentiment Predictor</h2>
+
+  <textarea id="tweet"></textarea>
+
+  <button onclick="predictSentiment()">Predict</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function predictSentiment() {
+    const tweet = document.getElementById("tweet").value;
+
+    document.getElementById("result").innerText = "Analyzing...";
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ tweet: tweet })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.sentiment;
+    })
+    .catch(err => {
+        document.getElementById("result").innerText = "Error!";
+    });
+}
+</script>
+
+</body>
+</html>
